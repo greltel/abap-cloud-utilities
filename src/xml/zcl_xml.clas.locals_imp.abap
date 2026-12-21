@@ -172,7 +172,7 @@ CLASS lcl_node IMPLEMENTATION.
   METHOD zif_xml_node~child.
     result = first_child_named( name ).
     IF result IS NOT BOUND.
-      RAISE EXCEPTION NEW zcx_xml( text = |Element "{ element_name }" has no child element "{ name }"| ).
+      RAISE EXCEPTION NEW zcx_xml( |Element "{ element_name }" has no child element "{ name }"| ).
     ENDIF.
   ENDMETHOD.
 
@@ -430,7 +430,7 @@ CLASS lcl_reader IMPLEMENTATION.
     ENDTRY.
 
     IF root IS NOT BOUND.
-      RAISE EXCEPTION NEW zcx_xml( text = `The XML document has no root element` ).
+      RAISE EXCEPTION NEW zcx_xml( `The XML document has no root element` ).
     ENDIF.
 
     result = root.
@@ -626,11 +626,11 @@ CLASS lcl_builder IMPLEMENTATION.
 
   METHOD zif_xml_builder~build.
     IF first_error IS NOT INITIAL.
-      RAISE EXCEPTION NEW zcx_xml( text = first_error ).
+      RAISE EXCEPTION NEW zcx_xml( first_error ).
     ENDIF.
 
     IF root IS NOT BOUND.
-      RAISE EXCEPTION NEW zcx_xml( text = `The document has no root element - add one with element( )` ).
+      RAISE EXCEPTION NEW zcx_xml( `The document has no root element - add one with element( )` ).
     ENDIF.
 
     result = NEW lcl_document( root ).

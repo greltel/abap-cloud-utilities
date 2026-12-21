@@ -55,7 +55,7 @@ ENDCLASS.
 CLASS ltd_failing_transport IMPLEMENTATION.
 
   METHOD zif_http_transport~send.
-    RAISE EXCEPTION NEW zcx_http( text = |No route to { request->path( ) }| ).
+    RAISE EXCEPTION NEW zcx_http( |No route to { request->path( ) }| ).
   ENDMETHOD.
 
 ENDCLASS.

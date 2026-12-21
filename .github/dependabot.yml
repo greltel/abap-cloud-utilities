@@ -8,10 +8,13 @@ updates:
       timezone: Europe/Athens
     cooldown:
       default-days: 5
+      exclude:
+        - "open-abap-*"
     groups:
-      abaplint:
+      off-stack-toolchain:
         patterns:
           - "@abaplint/*"
+          - "open-abap-*"
   - package-ecosystem: github-actions
     directory: /
     schedule:

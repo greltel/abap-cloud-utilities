@@ -57,23 +57,23 @@ ENDCLASS.
 CLASS zcl_hash IMPLEMENTATION.
 
   METHOD md5.
-    result = NEW lcl_hasher( algorithm = algorithm-md5 ).
+    result = NEW lcl_hasher( algorithm-md5 ).
   ENDMETHOD.
 
   METHOD sha_1.
-    result = NEW lcl_hasher( algorithm = algorithm-sha_1 ).
+    result = NEW lcl_hasher( algorithm-sha_1 ).
   ENDMETHOD.
 
   METHOD sha_256.
-    result = NEW lcl_hasher( algorithm = algorithm-sha_256 ).
+    result = NEW lcl_hasher( algorithm-sha_256 ).
   ENDMETHOD.
 
   METHOD sha_384.
-    result = NEW lcl_hasher( algorithm = algorithm-sha_384 ).
+    result = NEW lcl_hasher( algorithm-sha_384 ).
   ENDMETHOD.
 
   METHOD sha_512.
-    result = NEW lcl_hasher( algorithm = algorithm-sha_512 ).
+    result = NEW lcl_hasher( algorithm-sha_512 ).
   ENDMETHOD.
 
   METHOD for_algorithm.
@@ -81,7 +81,7 @@ CLASS zcl_hash IMPLEMENTATION.
 
     lcl_engine=>ensure_known( normalised ).
 
-    result = NEW lcl_hasher( algorithm = normalised ).
+    result = NEW lcl_hasher( normalised ).
   ENDMETHOD.
 
 ENDCLASS.

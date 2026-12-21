@@ -132,7 +132,7 @@ CLASS lcl_response IMPLEMENTATION.
 
   METHOD zif_http_response~ensure_success.
     IF zif_http_response~is_success( ) = abap_false.
-      RAISE EXCEPTION NEW zcx_http( text = |Request answered with HTTP status { parts-status } { parts-reason }| ).
+      RAISE EXCEPTION NEW zcx_http( |Request answered with HTTP status { parts-status } { parts-reason }| ).
     ENDIF.
 
     self = me.
