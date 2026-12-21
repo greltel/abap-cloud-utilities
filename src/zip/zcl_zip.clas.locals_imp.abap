@@ -165,7 +165,7 @@ CLASS lcl_engine IMPLEMENTATION.
 
   METHOD load.
     IF is_zip_archive( archive ) = abap_false.
-      RAISE EXCEPTION NEW zcx_zip( text = `The bytes are not a ZIP archive` ).
+      RAISE EXCEPTION NEW zcx_zip( `The bytes are not a ZIP archive` ).
     ENDIF.
 
     result = new_archive( ).
@@ -173,7 +173,7 @@ CLASS lcl_engine IMPLEMENTATION.
                   EXCEPTIONS zip_parse_error = 1
                              OTHERS          = 2 ).
     IF sy-subrc <> rc_ok.
-      RAISE EXCEPTION NEW zcx_zip( text = `The bytes are not a ZIP archive` ).
+      RAISE EXCEPTION NEW zcx_zip( `The bytes are not a ZIP archive` ).
     ENDIF.
   ENDMETHOD.
 
@@ -190,10 +190,10 @@ CLASS lcl_engine IMPLEMENTATION.
                          zip_decompression_error = 2
                          OTHERS                  = 3 ).
     IF sy-subrc = rc_unknown_entry.
-      RAISE EXCEPTION NEW zcx_zip( text = |The archive has no entry named "{ name }"| ).
+      RAISE EXCEPTION NEW zcx_zip( |The archive has no entry named "{ name }"| ).
     ENDIF.
     IF sy-subrc <> rc_ok.
-      RAISE EXCEPTION NEW zcx_zip( text = |Entry "{ name }" cannot be decompressed, its data is corrupt| ).
+      RAISE EXCEPTION NEW zcx_zip( |Entry "{ name }" cannot be decompressed, its data is corrupt| ).
     ENDIF.
   ENDMETHOD.
 
@@ -212,7 +212,7 @@ CLASS lcl_engine IMPLEMENTATION.
 
   METHOD decompress.
     IF has_gzip_signature( gzip ) = abap_false.
-      RAISE EXCEPTION NEW zcx_zip( text = `The bytes are not a GZIP stream` ).
+      RAISE EXCEPTION NEW zcx_zip( `The bytes are not a GZIP stream` ).
     ENDIF.
 
     TRY.
@@ -296,7 +296,7 @@ CLASS lcl_archive IMPLEMENTATION.
 
   METHOD zif_zip_archive~entry.
     IF zif_zip_archive~has( name ) = abap_false.
-      RAISE EXCEPTION NEW zcx_zip( text = |The archive has no entry named "{ name }"| ).
+      RAISE EXCEPTION NEW zcx_zip( |The archive has no entry named "{ name }"| ).
     ENDIF.
 
     result = entries[ name = name ].
@@ -378,11 +378,11 @@ CLASS lcl_builder IMPLEMENTATION.
 
   METHOD zif_zip_builder~build.
     IF first_error IS NOT INITIAL.
-      RAISE EXCEPTION NEW zcx_zip( text = first_error ).
+      RAISE EXCEPTION NEW zcx_zip( first_error ).
     ENDIF.
 
     IF used_names IS INITIAL.
-      RAISE EXCEPTION NEW zcx_zip( text = `The archive has no entries - add one with add( ) or add_text( )` ).
+      RAISE EXCEPTION NEW zcx_zip( `The archive has no entries - add one with add( ) or add_text( )` ).
     ENDIF.
 
     result = zip->save( ).
@@ -446,7 +446,7 @@ CLASS lcl_gzip IMPLEMENTATION.
 
   METHOD zif_gzip~with_level.
     IF lcl_engine=>is_valid_level( level ) = abap_false.
-      RAISE EXCEPTION NEW zcx_zip( text = |Compression level { level } is not supported, use 0 to 9| ).
+      RAISE EXCEPTION NEW zcx_zip( |Compression level { level } is not supported, use 0 to 9| ).
     ENDIF.
 
     result = NEW lcl_gzip( level ).

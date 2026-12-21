@@ -64,7 +64,7 @@ CLASS lcl_reader IMPLEMENTATION.
       position += 1.
     ENDWHILE.
 
-    RAISE EXCEPTION NEW zcx_xlsx( text = |Worksheet enumeration stopped after { max_worksheets } positions| ).
+    RAISE EXCEPTION NEW zcx_xlsx( |Worksheet enumeration stopped after { max_worksheets } positions| ).
   ENDMETHOD.
 
   METHOD zif_xlsx_reader~has_sheet.
@@ -108,25 +108,25 @@ CLASS lcl_reader IMPLEMENTATION.
     ENDTRY.
 
     IF result->exists( ) = abap_false.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |Worksheet { sheet_name } does not exist in the document| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |Worksheet { sheet_name } does not exist in the document| ).
     ENDIF.
   ENDMETHOD.
 
   METHOD worksheet_at_position.
     IF position < zif_xlsx_reader=>first_sheet.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |Worksheet position { position } is invalid, positions start at 1| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |Worksheet position { position } is invalid, positions start at 1| ).
     ENDIF.
 
     result = worksheet_handle( position ).
 
     IF result->exists( ) = abap_false.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |The document has no worksheet at position { position }| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |The document has no worksheet at position { position }| ).
     ENDIF.
   ENDMETHOD.
 
   METHOD read_worksheet.
     IF from_row < zif_xlsx_reader=>first_row.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |Row { from_row } is invalid, worksheet rows start at 1| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |Row { from_row } is invalid, worksheet rows start at 1| ).
     ENDIF.
 
     TRY.
@@ -277,13 +277,13 @@ CLASS lcl_writer IMPLEMENTATION.
 
   METHOD check_sheet_name.
     IF sheet_name IS INITIAL.
-      RAISE EXCEPTION NEW zcx_xlsx( text = `A worksheet name must not be empty` ).
+      RAISE EXCEPTION NEW zcx_xlsx( `A worksheet name must not be empty` ).
     ENDIF.
 
     DATA(limit) = zif_xlsx_writer=>max_sheet_name_length.
 
     IF strlen( sheet_name ) > limit.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |Worksheet name { sheet_name } exceeds { limit } characters| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |Worksheet name { sheet_name } exceeds { limit } characters| ).
     ENDIF.
   ENDMETHOD.
 
@@ -336,11 +336,11 @@ CLASS lcl_writer IMPLEMENTATION.
 
     LOOP AT row_type->components INTO DATA(component).
       IF line_exists( unsupported[ table_line = component-type_kind ] ).
-        RAISE EXCEPTION NEW zcx_xlsx( text = |Component { component-name } is not elementary| ).
+        RAISE EXCEPTION NEW zcx_xlsx( |Component { component-name } is not elementary| ).
       ENDIF.
 
       IF line_exists( decimal_float[ table_line = component-type_kind ] ).
-        RAISE EXCEPTION NEW zcx_xlsx( text = |Component { component-name } is decimal, { decimal_hint }| ).
+        RAISE EXCEPTION NEW zcx_xlsx( |Component { component-name } is decimal, { decimal_hint }| ).
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
@@ -354,7 +354,7 @@ CLASS lcl_writer IMPLEMENTATION.
     ENDIF.
 
     IF lines( labels ) <> column_count.
-      RAISE EXCEPTION NEW zcx_xlsx( text = |{ lines( labels ) } labels were supplied for { column_count } columns| ).
+      RAISE EXCEPTION NEW zcx_xlsx( |{ lines( labels ) } labels were supplied for { column_count } columns| ).
     ENDIF.
 
     result = labels.
@@ -389,7 +389,7 @@ CLASS lcl_writer IMPLEMENTATION.
     FIELD-SYMBOLS <header_rows> TYPE STANDARD TABLE.
     ASSIGN result->* TO <header_rows>.
     IF sy-subrc <> 0.
-      RAISE EXCEPTION NEW zcx_xlsx( text = `The header row table could not be accessed` ).
+      RAISE EXCEPTION NEW zcx_xlsx( `The header row table could not be accessed` ).
     ENDIF.
 
     FIELD-SYMBOLS <header_row> TYPE any.
@@ -400,7 +400,7 @@ CLASS lcl_writer IMPLEMENTATION.
 
       ASSIGN COMPONENT column OF STRUCTURE <header_row> TO FIELD-SYMBOL(<cell>).
       IF sy-subrc <> 0.
-        RAISE EXCEPTION NEW zcx_xlsx( text = |Column { column } is missing in the header row| ).
+        RAISE EXCEPTION NEW zcx_xlsx( |Column { column } is missing in the header row| ).
       ENDIF.
 
       <cell> = text.

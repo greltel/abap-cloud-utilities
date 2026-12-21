@@ -291,12 +291,12 @@ CLASS lcl_control IMPLEMENTATION.
   METHOD write_to.
     IF target IS NOT BOUND.
       RAISE EXCEPTION NEW zcx_compare(
-        text = `The changed components cannot be marked: the reference points to no control structure` ).
+        `The changed components cannot be marked: the reference points to no control structure` ).
     ENDIF.
 
     IF cl_abap_typedescr=>describe_by_data_ref( target )->kind <> cl_abap_typedescr=>kind_struct.
       RAISE EXCEPTION NEW zcx_compare(
-        text = `A control structure was expected, but the reference does not point to a structure` ).
+        `A control structure was expected, but the reference does not point to a structure` ).
     ENDIF.
 
     ASSIGN target->* TO FIELD-SYMBOL(<control>).
@@ -305,7 +305,7 @@ CLASS lcl_control IMPLEMENTATION.
 
     IF flags_written IS INITIAL.
       RAISE EXCEPTION NEW zcx_compare(
-        text = `The structure is not a control structure: it holds no flag of one byte or of one character` ).
+        `The structure is not a control structure: it holds no flag of one byte or of one character` ).
     ENDIF.
   ENDMETHOD.
 
@@ -368,7 +368,7 @@ CLASS lcl_difference IMPLEMENTATION.
     result = changes->has_change_in( name ).
 
     IF result = abap_false AND has_component( name ) = abap_false.
-      RAISE EXCEPTION NEW zcx_compare( text = |The compared structure has no component { name }| ).
+      RAISE EXCEPTION NEW zcx_compare( |The compared structure has no component { name }| ).
     ENDIF.
   ENDMETHOD.
 
@@ -417,7 +417,7 @@ CLASS lcl_comparison IMPLEMENTATION.
 
     IF layout->applies_to_data( after ) = abap_false.
       RAISE EXCEPTION NEW zcx_compare(
-        text = `The two data objects cannot be compared: the second one is not of the type of the first` ).
+        `The two data objects cannot be compared: the second one is not of the type of the first` ).
     ENDIF.
 
     CREATE DATA counterpart LIKE before.
@@ -439,7 +439,7 @@ CLASS lcl_comparison IMPLEMENTATION.
       DATA(category) = category_of( descriptor ).
 
       RAISE EXCEPTION NEW zcx_compare(
-        text = |Only structures are compared by component, but the first data object is { category }| ).
+        |Only structures are compared by component, but the first data object is { category }| ).
     ENDIF.
 
     result = CAST #( descriptor ).
@@ -499,7 +499,7 @@ CLASS lcl_builder IMPLEMENTATION.
     IF name IS NOT INITIAL.
       INSERT name INTO TABLE ignored.
     ELSEIF mistake IS NOT BOUND.
-      mistake = NEW #( text = `A component to ignore was handed in without a name` ).
+      mistake = NEW #( `A component to ignore was handed in without a name` ).
     ENDIF.
 
     self = me.

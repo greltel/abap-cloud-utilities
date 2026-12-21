@@ -45,18 +45,18 @@ CLASS lcl_dialect IMPLEMENTATION.
                              role  = `quote character` ).
 
     IF dialect-delimiter = dialect-quote.
-      RAISE EXCEPTION NEW zcx_csv( text = `The delimiter and the quote character must differ` ).
+      RAISE EXCEPTION NEW zcx_csv( `The delimiter and the quote character must differ` ).
     ENDIF.
   ENDMETHOD.
 
   METHOD ensure_single_character.
     IF strlen( value ) <> 1.
-      RAISE EXCEPTION NEW zcx_csv( text = |The { role } must be exactly one character, not "{ value }"| ).
+      RAISE EXCEPTION NEW zcx_csv( |The { role } must be exactly one character, not "{ value }"| ).
     ENDIF.
 
     IF contains( val = cl_abap_char_utilities=>cr_lf
                  sub = value ).
-      RAISE EXCEPTION NEW zcx_csv( text = |The { role } must not be a line break character| ).
+      RAISE EXCEPTION NEW zcx_csv( |The { role } must not be a line break character| ).
     ENDIF.
   ENDMETHOD.
 
@@ -173,7 +173,7 @@ CLASS lcl_row_type IMPLEMENTATION.
     LOOP AT components INTO DATA(component).
       IF NOT line_exists( elementary[ table_line = component-type_kind ] ).
         RAISE EXCEPTION NEW zcx_csv(
-          text = |Component { component-name } is not elementary and has no CSV representation| ).
+          |Component { component-name } is not elementary and has no CSV representation| ).
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
@@ -184,7 +184,7 @@ CLASS lcl_row_type IMPLEMENTATION.
     LOOP AT names INTO DATA(name).
       ASSIGN COMPONENT name OF STRUCTURE row TO <value>.
       IF sy-subrc <> 0.
-        RAISE EXCEPTION NEW zcx_csv( text = |Component { name } could not be accessed| ).
+        RAISE EXCEPTION NEW zcx_csv( |Component { name } could not be accessed| ).
       ENDIF.
 
       INSERT |{ <value> }| INTO TABLE result.
@@ -303,7 +303,7 @@ CLASS lcl_parser IMPLEMENTATION.
 
     IF quoted = abap_true.
       RAISE EXCEPTION NEW zcx_csv(
-        text = |Record { current_record_number( ) }: only a delimiter or a line break may follow a closing quote| ).
+        |Record { current_record_number( ) }: only a delimiter or a line break may follow a closing quote| ).
     ENDIF.
 
     field = field && substring( val = text
@@ -345,7 +345,7 @@ CLASS lcl_parser IMPLEMENTATION.
                               ELSE not_found ).
 
       IF closing = not_found.
-        RAISE EXCEPTION NEW zcx_csv( text = |Record { current_record_number( ) }: a quoted field is not closed| ).
+        RAISE EXCEPTION NEW zcx_csv( |Record { current_record_number( ) }: a quoted field is not closed| ).
       ENDIF.
 
       field = field && substring( val = text
@@ -468,7 +468,7 @@ CLASS lcl_column_map IMPLEMENTATION.
       ENDIF.
 
       IF line_exists( mapped[ component = component ] ).
-        RAISE EXCEPTION NEW zcx_csv( text = |Column { label } appears more than once in the header| ).
+        RAISE EXCEPTION NEW zcx_csv( |Column { label } appears more than once in the header| ).
       ENDIF.
 
       INSERT VALUE #( index     = index
@@ -478,7 +478,7 @@ CLASS lcl_column_map IMPLEMENTATION.
 
     IF mapped IS INITIAL.
       RAISE EXCEPTION NEW zcx_csv(
-        text = `No header column matches a component of the target row - check the column names and the delimiter` ).
+        `No header column matches a component of the target row - check the column names and the delimiter` ).
     ENDIF.
 
     result = NEW #( columns        = mapped
@@ -491,7 +491,7 @@ CLASS lcl_column_map IMPLEMENTATION.
 
     IF field_count > lines( names ).
       RAISE EXCEPTION NEW zcx_csv(
-        text = |Record 1 has { field_count } fields, but the target row has only { lines( names ) } components| ).
+        |Record 1 has { field_count } fields, but the target row has only { lines( names ) } components| ).
     ENDIF.
 
     result = NEW #( columns        = VALUE #( FOR field_index = 1 WHILE field_index <= field_count
@@ -509,7 +509,7 @@ CLASS lcl_column_map IMPLEMENTATION.
   METHOD fill.
     IF lines( record ) <> expected_count.
       RAISE EXCEPTION NEW zcx_csv(
-        text = |Record { record_number } has { lines( record ) } fields, expected { expected_count }| ).
+        |Record { record_number } has { lines( record ) } fields, expected { expected_count }| ).
     ENDIF.
 
     LOOP AT columns INTO DATA(column).
@@ -523,7 +523,7 @@ CLASS lcl_column_map IMPLEMENTATION.
   METHOD assign_value.
     ASSIGN COMPONENT column-component OF STRUCTURE row TO FIELD-SYMBOL(<target>).
     IF sy-subrc <> 0.
-      RAISE EXCEPTION NEW zcx_csv( text = |Component { column-component } could not be accessed| ).
+      RAISE EXCEPTION NEW zcx_csv( |Component { column-component } could not be accessed| ).
     ENDIF.
 
     TRY.
@@ -738,7 +738,7 @@ CLASS lcl_writer IMPLEMENTATION.
     lcl_dialect=>validate( dialect ).
 
     IF line_break <> cl_abap_char_utilities=>cr_lf AND line_break <> cl_abap_char_utilities=>newline.
-      RAISE EXCEPTION NEW zcx_csv( text = `The line break must be CRLF or LF` ).
+      RAISE EXCEPTION NEW zcx_csv( `The line break must be CRLF or LF` ).
     ENDIF.
 
     specials = dialect-delimiter && dialect-quote && cl_abap_char_utilities=>cr_lf.
@@ -755,7 +755,7 @@ CLASS lcl_writer IMPLEMENTATION.
     ENDIF.
 
     IF header IS NOT INITIAL AND lines( labels ) <> lines( header ).
-      RAISE EXCEPTION NEW zcx_csv( text = |{ lines( labels ) } labels were supplied for { lines( header ) } columns| ).
+      RAISE EXCEPTION NEW zcx_csv( |{ lines( labels ) } labels were supplied for { lines( header ) } columns| ).
     ENDIF.
 
     result = labels.

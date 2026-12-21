@@ -385,7 +385,7 @@ CLASS lcl_column IMPLEMENTATION.
         result = natures-instant.
       WHEN OTHERS.
         RAISE EXCEPTION NEW zcx_range(
-          text = |The table is not a ranges table: the type of its component { component-name } cannot hold a value| ).
+          |The table is not a ranges table: the type of its component { component-name } cannot hold a value| ).
     ENDCASE.
   ENDMETHOD.
 
@@ -461,7 +461,7 @@ CLASS lcl_column IMPLEMENTATION.
   METHOD write_digits.
     IF text CN digits.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The value "{ text }" of a condition is not numeric text: a NUMC field holds digits only| ).
+        |The value "{ text }" of a condition is not numeric text: a NUMC field holds digits only| ).
     ENDIF.
 
     " Leading zeros take no place: the assignment pads to the length of the field anyway.
@@ -477,7 +477,7 @@ CLASS lcl_column IMPLEMENTATION.
     " or formatted would be stored as a value that no row ever has.
     IF text CN digits OR strlen( text ) <> capacity.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The value "{ text }" of a condition is not a date or a time: { capacity } digits were expected| ).
+        |The value "{ text }" of a condition is not a date or a time: { capacity } digits were expected| ).
     ENDIF.
 
     field = text.
@@ -498,7 +498,7 @@ CLASS lcl_column IMPLEMENTATION.
 
     IF nature = natures-number AND field <> exact.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The value "{ text }" of a condition cannot be stored in the numeric type without rounding| ).
+        |The value "{ text }" of a condition cannot be stored in the numeric type without rounding| ).
     ENDIF.
   ENDMETHOD.
 
@@ -507,7 +507,7 @@ CLASS lcl_column IMPLEMENTATION.
 
     IF hex CN hex_digits OR strlen( hex ) MOD digits_per_byte <> 0.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The value "{ text }" of a condition is not a hexadecimal text of whole bytes| ).
+        |The value "{ text }" of a condition is not a hexadecimal text of whole bytes| ).
     ENDIF.
 
     ensure_fits( text  = text
@@ -529,7 +529,7 @@ CLASS lcl_column IMPLEMENTATION.
   METHOD ensure_fits.
     IF capacity <> unlimited AND units > capacity.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The value "{ text }" of a condition does not fit a field of length { capacity }| ).
+        |The value "{ text }" of a condition does not fit a field of length { capacity }| ).
     ENDIF.
   ENDMETHOD.
 
@@ -557,7 +557,7 @@ CLASS lcl_ranges_table IMPLEMENTATION.
     FIELD-SYMBOLS <staged> TYPE ANY TABLE.
 
     IF target IS NOT BOUND.
-      RAISE EXCEPTION NEW zcx_range( text = `The range cannot be written: the reference points to no table` ).
+      RAISE EXCEPTION NEW zcx_range( `The range cannot be written: the reference points to no table` ).
     ENDIF.
 
     DATA(layout) = layout_of( cl_abap_typedescr=>describe_by_data_ref( target ) ).
@@ -581,14 +581,14 @@ CLASS lcl_ranges_table IMPLEMENTATION.
 
   METHOD layout_of.
     IF table_type->kind <> cl_abap_typedescr=>kind_table.
-      RAISE EXCEPTION NEW zcx_range( text = `A ranges table was expected, but the data object is not a table` ).
+      RAISE EXCEPTION NEW zcx_range( `A ranges table was expected, but the data object is not a table` ).
     ENDIF.
 
     DATA(row_type) = CAST cl_abap_tabledescr( table_type )->get_table_line_type( ).
 
     IF row_type->kind <> cl_abap_typedescr=>kind_struct.
       RAISE EXCEPTION NEW zcx_range(
-        text = `The table is not a ranges table: its rows are not structures with sign, option, low and high` ).
+        `The table is not a ranges table: its rows are not structures with sign, option, low and high` ).
     ENDIF.
 
     DATA(components) = CAST cl_abap_structdescr( row_type )->components.
@@ -609,7 +609,7 @@ CLASS lcl_ranges_table IMPLEMENTATION.
         result = lcl_column=>of( components[ name = name ] ).
       CATCH cx_sy_itab_line_not_found.
         RAISE EXCEPTION NEW zcx_range(
-          text = |The table is not a ranges table: its rows have no component { name }| ).
+          |The table is not a ranges table: its rows have no component { name }| ).
     ENDTRY.
   ENDMETHOD.
 
@@ -619,12 +619,12 @@ CLASS lcl_ranges_table IMPLEMENTATION.
 
     IF sign <> zif_range=>sign-including AND sign <> zif_range=>sign-excluding.
       RAISE EXCEPTION NEW zcx_range(
-        text = |Row { row_number } of the ranges table has the sign "{ sign }": only I and E exist| ).
+        |Row { row_number } of the ranges table has the sign "{ sign }": only I and E exist| ).
     ENDIF.
 
     IF lcl_option=>is_known( option ) = abap_false.
       RAISE EXCEPTION NEW zcx_range(
-        text = |Row { row_number } of the ranges table has the unknown option "{ option }"| ).
+        |Row { row_number } of the ranges table has the unknown option "{ option }"| ).
     ENDIF.
 
     result = VALUE #( sign   = sign
@@ -641,7 +641,7 @@ CLASS lcl_ranges_table IMPLEMENTATION.
   METHOD write_row.
     IF lcl_option=>is_pattern( condition-option ) = abap_true AND low_column->holds_patterns( ) = abap_false.
       RAISE EXCEPTION NEW zcx_range(
-        text = |The pattern "{ condition-low }" needs a character field or a string: this type cannot be matched| ).
+        |The pattern "{ condition-low }" needs a character field or a string: this type cannot be matched| ).
     ENDIF.
 
     sign_column->write( EXPORTING text = CONV #( condition-sign )
@@ -729,7 +729,7 @@ CLASS lcl_range IMPLEMENTATION.
         result = family-bytes.
       WHEN OTHERS.
         RAISE EXCEPTION NEW zcx_range(
-          text = `A range cannot be evaluated for this value: its type is not one a ranges table can be defined for` ).
+          `A range cannot be evaluated for this value: its type is not one a ranges table can be defined for` ).
     ENDCASE.
   ENDMETHOD.
 
@@ -933,7 +933,7 @@ CLASS lcl_builder IMPLEMENTATION.
     DATA(table_type) = CAST cl_abap_tabledescr( cl_abap_typedescr=>describe_by_data( values ) ).
 
     IF table_type->get_table_line_type( )->kind <> cl_abap_typedescr=>kind_elem.
-      remember( NEW #( text = `A list of values was expected, but the rows of the table are not elementary values` ) ).
+      remember( NEW #( `A list of values was expected, but the rows of the table are not elementary values` ) ).
       RETURN.
     ENDIF.
 

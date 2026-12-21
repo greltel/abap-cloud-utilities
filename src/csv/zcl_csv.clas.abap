@@ -53,7 +53,7 @@ CLASS zcl_csv IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD for_records.
-    RETURN NEW lcl_writer( records = records ).
+    RETURN NEW lcl_writer( records ).
   ENDMETHOD.
 
 ENDCLASS.

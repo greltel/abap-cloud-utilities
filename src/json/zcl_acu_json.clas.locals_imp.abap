@@ -31,7 +31,7 @@ CLASS lcl_type_guard IMPLEMENTATION.
   METHOD ensure_type_convertible.
     CASE type->kind.
       WHEN cl_abap_typedescr=>kind_ref.
-        RAISE EXCEPTION NEW zcx_acu_json( text = |{ name } is a reference type and cannot be converted| ).
+        RAISE EXCEPTION NEW zcx_acu_json( |{ name } is a reference type and cannot be converted| ).
 
       WHEN cl_abap_typedescr=>kind_struct.
         LOOP AT CAST cl_abap_structdescr( type )->get_components( ) INTO DATA(component).
