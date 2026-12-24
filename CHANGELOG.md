@@ -11,6 +11,8 @@ Entries are grouped per module and name the public objects that changed.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
 ### Added
 
 - **Parallel processing** (`ZABAP_UTIL_PARALLEL`, `ZCL_PARALLEL`,
@@ -128,6 +130,7 @@ introduced; later releases list only what changed.
   dotabap.org name-collision check, off-stack ABAP Unit runner (informational),
   `CONTRIBUTING.md`.
 
-[Unreleased]: https://github.com/greltel/abap-cloud-utilities/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/greltel/abap-cloud-utilities/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/greltel/abap-cloud-utilities/releases/tag/v1.2.0
 [1.1.0]: https://github.com/greltel/abap-cloud-utilities/releases/tag/v1.1.0
 [1.0.0]: https://github.com/greltel/abap-cloud-utilities/releases/tag/v1.0.0
