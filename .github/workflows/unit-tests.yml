@@ -28,13 +28,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: npm
 
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Install toolchain
-        run: npm install
+        run: npm ci
 
       - name: Transpile and run unit tests per module
         run: python scripts/abap_unit_report.py
