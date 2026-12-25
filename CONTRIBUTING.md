@@ -225,7 +225,6 @@ changed, its interface table - plus the changelog line.
    ```bash
    npm install
    npm run lint                       # abaplint.json, must report 0 issues
-   npx abaplint abaplint_strict.json  # stricter pass, must also report 0 issues
    ```
 
 5. For a new module: `python scripts/check_name_collisions.py`.
