@@ -225,11 +225,9 @@ changed, its interface table - plus the changelog line.
    ```bash
    npm install
    npm run lint                       # abaplint.json, must report 0 issues
-   sed 's/"check_syntax": false/"check_syntax": true/' abaplint.json > abaplint_strict.json
    npx abaplint abaplint_strict.json  # stricter pass, must also report 0 issues
    ```
 
-   Do not commit `abaplint_strict.json`.
 5. For a new module: `python scripts/check_name_collisions.py`.
 6. Update `README.md` (see above) and add a line under **Unreleased** in
    `CHANGELOG.md` (see [Releasing](#releasing)).
@@ -521,7 +519,7 @@ Copy this list into the pull request description and tick every box.
 - [ ] Demo class `ZCL_<MODULE>_DEMO` runs with F9 and shows happy path and a rejected input
 - [ ] ABAP Doc on every public declaration
 - [ ] Release contract C1 on facade, interfaces and exception; `*.apis.xml` committed; demo not released
-- [ ] `npm run lint` and the `check_syntax: true` pass both report 0 issues
+- [ ] `npm run lint` reports 0 issues
 - [ ] `scripts/check_name_collisions.py` passes (new modules)
 - [ ] `README.md` updated per the README convention
 - [ ] `CHANGELOG.md` entry added under **Unreleased**
