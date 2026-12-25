@@ -17,7 +17,13 @@
     "errorNamespace": "."
   },
   "rules": {
-    "check_syntax": false,
+    "check_syntax": {
+      "exclude": [
+        "zcl_acu_date\\.clas\\.locals_imp\\.abap",
+        "zcl_sy\\.clas\\.abap",
+        "zcl_xlsx\\.clas\\.locals_imp\\.abap"
+      ]
+    },
     "parser_error": true,
     "unknown_types": true,
     "implement_methods": true,
